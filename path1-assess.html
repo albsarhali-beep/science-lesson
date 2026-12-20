@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقويم المسار الأول: مستكشف المادة</title>
+<meta name="claude:search" content="تقويم إلكتروني من ست أسئلة بعد جولة المطبخ 360 للمسار الأول، يغطي مفهوم المادة وحالاتها والأمثلة وشكل المادة والغاز يملأ المكان، بتلميح وتغذية راجعة وختم عند إتقان 5 من 6.">
+<style>
+:root{--bg:#fbf6ec;--ink:#1f2a37;--accent:#0f766e;--ok:#15803d;--bad:#b91c1c;--card:#fff;--line:#e3d9c6}
+@media (prefers-color-scheme:dark){:root{--bg:#14181c;--ink:#eef1f4;--accent:#5eead4;--ok:#4ade80;--bad:#f87171;--card:#1f252b;--line:#38404a}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;font-size:1.05rem}
+header{padding:10px 14px;background:linear-gradient(135deg,#0f766e,#f59e0b);color:#fff}
+h1{font-size:1.2rem;margin:0}
+main{max-width:760px;margin:auto;padding:0 12px 30px}
+.mascot{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-radius:16px}
+.mascot .face{font-size:2.6rem;line-height:1;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.snd{font:inherit;border:0;background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 12px;cursor:pointer;margin-inline-start:6px}
+.prog{display:flex;gap:6px;margin:8px 0}
+.prog i{flex:1;height:10px;border-radius:6px;background:var(--line);transition:.3s}
+.prog i.ok{background:var(--ok)}.prog i.no{background:var(--bad)}
+.qbox{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.qbox h4{margin:0 0 4px;font-size:1.05rem}
+.tag{font-size:.8rem;color:var(--accent);font-weight:700}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opt{font:inherit;font-size:1.05rem;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:start}
+.opt.good{background:#dcfce7;border-color:var(--ok);color:#14532d}
+.opt.bad{background:#fee2e2;border-color:var(--bad);color:#7f1d1d}
+.opt:disabled{cursor:default}
+.fb{min-height:24px;font-weight:700;margin-top:4px}
+.main{font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--accent);color:#fff;padding:11px 22px;cursor:pointer;margin-top:12px}
+#res{margin-top:12px;padding:12px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:700;display:none}
+.stamp{display:inline-block;margin-top:8px;border:4px double var(--ok);color:var(--ok);border-radius:50%;padding:14px 18px;transform:rotate(-8deg);font-size:1.1rem;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>تقويم المسار الأول: مستكشف المادة</h1></header>
+<main>
+<div class="mascot"><div class="face">🧑‍🔬</div><div><span id="say">أنا العالم سامي. أجب عن الأسئلة الستة، وإن أخطأت فسأعطيك تلميحًا.</span></div></div>
+<div class="prog" id="prog"></div>
+<div id="qs"></div>
+<button class="main" id="fin" style="display:none">اعرض نتيجتي</button>
+<div id="res" aria-live="polite"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let _V=null;
+function _pick(){const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];const ar=vs.filter(v=>/^ar/i.test(v.lang));const pref=['ar-AE','ar-BH','ar-KW','ar-QA','ar-OM','ar-SA'];for(const p of pref){const v=ar.find(x=>x.lang.replace('_','-').toLowerCase()===p.toLowerCase());if(v)return v}return ar[0]||null}
+try{speechSynthesis.onvoiceschanged=()=>{_V=_pick()};_V=_pick()}catch(e){}
+function __talk(){}
+function speak(t){__talk(t,.8)}
+const Q=[{"s": "مفهوم المادة", "q": "المادة تشغل دائمًا:", "o": ["حيّزًا", "لونًا", "صوتًا"], "a": 0, "hint": "المادة لها كتلة وتأخذ مكانًا.", "ok": "المادة لها كتلة وتشغل حيّزًا."}, {"s": "حالات المادة", "q": "أي مجموعة تضم حالات المادة الثلاث؟", "o": ["صلب وسائل وغاز", "صلب وبارد وساخن", "سائل وثقيل وخفيف"], "a": 0, "hint": "الصخرة والعصير والهواء.", "ok": "حالات المادة: صلب وسائل وغاز."}, {"s": "أمثلة من حياتي", "q": "أي مما يلي مادة غازية؟", "o": ["الهواء", "الحليب", "الكتاب"], "a": 0, "hint": "لا نراه لكنه يملأ المكان.", "ok": "الهواء غاز."}, {"s": "أمثلة من حياتي", "q": "الحليب مادة:", "o": ["سائلة", "صلبة", "غازية"], "a": 0, "hint": "الحليب يجري ويأخذ شكل الكأس.", "ok": "الحليب سائل."}, {"s": "شكل المادة", "q": "نقلنا الماء من كوب طويل إلى صحن واسع. شكل الماء:", "o": ["تغيّر وأخذ شكل الصحن", "بقي كما كان", "صار صلبًا"], "a": 0, "hint": "السائل يأخذ شكل إنائه.", "ok": "السائل يأخذ شكل الإناء الذي يوضع فيه."}, {"s": "الغاز يملأ المكان", "q": "الغاز في غرفة مغلقة:", "o": ["يملأ الغرفة كلها", "يبقى في الزاوية", "يتجمّع على الأرض"], "a": 0, "hint": "الغاز ينتشر ليملأ الحيّز.", "ok": "الغاز ينتشر ويملأ المكان الذي يوجد فيه."}];
+const NEED=5, STAMP="مستكشف المادة", BACK="ارجع إلى جولة المطبخ وأعد المهمة الخاصة بالمهارة المذكورة، ثم أعد التقويم.";
+let score=0,answered=0;const firstOK=[],weak=new Set();
+$('prog').innerHTML=Q.map(()=>'<i></i>').join('');
+Q.forEach((q,i)=>{
+ const d=document.createElement('div');d.className='qbox';
+ d.innerHTML=`<span class="tag">${q.s}</span><h4>${i+1}) ${q.q}</h4><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+ const o=d.querySelector('.opts'),fb=d.querySelector('.fb');let tries=0,fin=false;
+ const lock=()=>[...o.children].forEach(x=>x.disabled=true);
+ const mark=ok=>{const p=$('prog').children[i];p.className=ok?'ok':'no'};
+ const done=ok=>{answered++;firstOK[i]=ok;if(ok)score++;else weak.add(q.s);mark(ok);if(answered===Q.length)$('fin').style.display='inline-block'};
+ shuffle(q.o.map((t,k)=>({t,c:k===q.a}))).forEach(x=>{
+  const b=document.createElement('button');b.className='opt';b.textContent=x.t;if(x.c)b.dataset.c=1;
+  b.onclick=()=>{if(fin)return;
+   if(x.c){fin=true;b.classList.add('good');fb.style.color='var(--ok)';fb.textContent='🎉 أحسنت! '+q.ok;lock();done(tries===0)}
+   else{tries++;b.classList.add('bad');b.disabled=true;fb.style.color='var(--bad)';
+    if(tries===1)fb.textContent='💡 تلميح: '+q.hint;
+    else{fin=true;fb.textContent='الإجابة الصحيحة: '+q.o[q.a]+'. '+q.ok;[...o.children].forEach(y=>{if(y.dataset.c)y.classList.add('good')});lock();done(false)}}};
+  o.appendChild(b)});
+ $('qs').appendChild(d)});
+$('fin').onclick=()=>{
+ const r=$('res');r.style.display='block';const pass=score>=NEED;
+ if(pass){r.innerHTML=`🏅 ممتاز! أجبت ${score} من ${Q.length} بإجابة أولى صحيحة وحققت الإتقان.<br><span class="stamp">ختم<br>${STAMP}</span><br>اضغط زر الرجوع وانتقل إلى واجهة الهدف.`;r.style.color='var(--ok)';$('say').textContent='ممتاز! حصلت على الختم.';speak('ممتاز! حصلت على الختم.')}
+ else{r.innerHTML=`أجبت ${score} من ${Q.length}. الإتقان يحتاج ${NEED}.<br>راجع: ${[...weak].join('، ')}.<br>${BACK}<br><button class="main" onclick="location.reload()">أعد التقويم</button>`;r.style.color='var(--bad)';$('say').textContent='لا بأس! راجع ثم حاول مرة أخرى.';speak('لا بأس، راجع ثم حاول مرة أخرى.')}};
+</script>
+</body>
+</html>

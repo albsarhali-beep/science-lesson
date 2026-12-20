@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فيديو تفاعلي: السائل والغاز، من يملأ الوعاء؟</title>
+<meta name="claude:search" content="فيديو متحرك قصير (نحو ثلاث دقائق) بستة مشاهد عن الملاحظة بالحواس وأثر الكتلة على الميزان والسائل والغاز وقياس الحجم بالمخبار المدرج، مع شرح مكتوب وصوتي وست أسئلة تتوقف عندها الحلقة. لتلاميذ الصف الثالث الابتدائي. تظهر في النهاية جدول مقارنة بين الصلب والسائل والغاز.">
+<style>
+:root{--bg:#f6f3ee;--ink:#1f2a37;--accent:#0f766e;--card:#fff;--line:#d9d3c7;--ok:#15803d;--bad:#b91c1c;--juice:#ff9a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#16191d;--ink:#eef1f4;--accent:#5eead4;--card:#22272d;--line:#38404a;--ok:#4ade80;--bad:#f87171}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+main{max-width:760px;margin:auto;padding:12px 14px 28px}
+h1{font-size:1.2rem;margin:6px 0}
+#screen{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:16/10}
+.scene{position:absolute;inset:0;display:none}
+.scene.on{display:block}
+.scene svg{width:100%;height:100%}
+#cap{position:absolute;inset-inline:0;bottom:0;padding:10px 14px;background:rgba(15,40,40,.82);color:#fff;font-size:1.02rem;min-height:56px}
+#q{position:absolute;inset:0;background:rgba(255,255,255,.97);color:#1f2a37;padding:16px;display:none;overflow:auto}
+#q.on{display:block}
+#q h3{margin:0 0 8px;font-size:1.05rem}
+.opt{display:block;width:100%;text-align:start;margin:6px 0;padding:9px 12px;border-radius:10px;border:2px solid #cbd5d1;background:#fff;color:#1f2a37;font:inherit;cursor:pointer}
+.opt.good{border-color:var(--ok);background:#e7f6ea}
+.opt.wrong{border-color:var(--bad);background:#fdeaea}
+#fb{min-height:28px;font-weight:700;margin-top:4px}
+.bar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+button.main{font:inherit;padding:9px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+#prog{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden;min-width:100px}
+#prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+table{width:100%;border-collapse:collapse;background:var(--card);margin-top:14px;display:none}
+th,td{border:1px solid var(--line);padding:8px;text-align:center}
+th{background:var(--accent);color:#fff}
+/* animations */
+@keyframes rise{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+.rise{transform-origin:bottom;transform-box:fill-box;animation:rise 3s ease-out both}
+.rise2{transform-origin:bottom;transform-box:fill-box;animation:rise 3s ease-out 3s both}
+@keyframes blow{from{transform:scale(.4)}to{transform:scale(1)}}
+.blow{transform-origin:center;transform-box:fill-box;animation:blow 4s ease-out both}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(14px,-10px)}100%{transform:translate(-10px,8px)}}
+.dr{animation:drift 2.2s ease-in-out infinite alternate}
+.dr:nth-child(2n){animation-duration:1.7s}.dr:nth-child(3n){animation-duration:2.6s}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s ease-out both}
+.p2{animation-delay:1.8s}.p3{animation-delay:3.6s}
+@keyframes drop{0%,35%{transform:translateY(-70px);opacity:0}45%{opacity:1}70%,100%{transform:translateY(40px);opacity:1}}
+.drop{animation:drop 5s ease-in both}
+@keyframes rd1{0%,60%{opacity:1}70%,100%{opacity:0}}
+@keyframes rd2{0%,60%{opacity:0}70%,100%{opacity:1}}
+.r1{animation:rd1 5s both}.r2{animation:rd2 5s both}
+.stream{transform-origin:top;transform-box:fill-box;animation:pour 1.2s ease-out both}
+</style>
+</head>
+<body>
+<main>
+<h1>من يملأ الوعاء؟ السائل والغاز</h1>
+<div id="screen">
+ <!-- S1 -->
+ <div class="scene" id="s0"><svg viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#eaf4f3"/>
+  <g transform="translate(110,60)"><rect x="0" y="0" width="90" height="150" rx="6" fill="#fff" stroke="#6b7c78" stroke-width="3"/><rect class="rise" x="3" y="55" width="84" height="92" fill="var(--juice)"/><text x="45" y="190" text-anchor="middle" font-size="22" fill="#1f2a37">الكوب (أ)</text></g>
+  <g transform="translate(280,60)"><rect x="0" y="0" width="90" height="150" rx="6" fill="#fff" stroke="#6b7c78" stroke-width="3"/><rect class="rise" x="3" y="100" width="84" height="47" fill="var(--juice)"/><text x="45" y="190" text-anchor="middle" font-size="22" fill="#1f2a37">الكوب (ب)</text></g>
+  <text x="240" y="40" text-anchor="middle" font-size="26" fill="#0f766e">أيّ الكوبين فيه عصير أكثر؟</text>
+ </svg></div>
+ <!-- حواس -->
+ <div class="scene" id="s1"><svg viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#eaf4f3"/>
+  <text x="240" y="34" text-anchor="middle" font-size="24" fill="#0f766e">نلاحظ المادة بحواسنا</text>
+  <g class="pop p1"><rect x="20" y="50" width="140" height="172" rx="14" fill="#fff" stroke="#6b7c78" stroke-width="3"/><text x="90" y="108" text-anchor="middle" font-size="52">👁️</text><text x="90" y="146" text-anchor="middle" font-size="19" fill="#1f2a37">البصر</text><text x="90" y="174" text-anchor="middle" font-size="15" fill="#1f2a37">الحجر رمادي</text><text x="90" y="196" text-anchor="middle" font-size="15" fill="#1f2a37">وشكله مستدير</text></g>
+  <g class="pop p2"><rect x="170" y="50" width="140" height="172" rx="14" fill="#fff" stroke="#6b7c78" stroke-width="3"/><text x="240" y="108" text-anchor="middle" font-size="52">✋</text><text x="240" y="146" text-anchor="middle" font-size="19" fill="#1f2a37">اللمس</text><text x="240" y="174" text-anchor="middle" font-size="15" fill="#1f2a37">الحجر خشن</text><text x="240" y="196" text-anchor="middle" font-size="15" fill="#1f2a37">وصلب</text></g>
+  <g class="pop p3"><rect x="320" y="50" width="140" height="172" rx="14" fill="#fff" stroke="#6b7c78" stroke-width="3"/><text x="390" y="108" text-anchor="middle" font-size="52">👃</text><text x="390" y="146" text-anchor="middle" font-size="19" fill="#1f2a37">الشم</text><text x="390" y="174" text-anchor="middle" font-size="15" fill="#1f2a37">عصير البرتقال</text><text x="390" y="196" text-anchor="middle" font-size="15" fill="#1f2a37">رائحته حلوة</text></g>
+ </svg></div>
+ <!-- ميزان -->
+ <div class="scene" id="s2"><svg viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#eaf4f3"/>
+  <text x="240" y="34" text-anchor="middle" font-size="24" fill="#0f766e">الميزان يقيس كتلة المادة</text>
+  <text x="95" y="120" text-anchor="middle" font-size="19" fill="#1f2a37">حجر واحد: 100</text>
+  <text x="385" y="120" text-anchor="middle" font-size="19" fill="#1f2a37">حجران: 200</text>
+ <g transform="translate(0,-62)"><rect x="150" y="205" width="180" height="40" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+  <rect x="165" y="215" width="150" height="20" rx="4" fill="#0f172a"/>
+  <text class="rd r1" x="240" y="231" text-anchor="middle" font-size="18" fill="#4ade80">100 جرام</text>
+  <text class="rd r2" x="240" y="231" text-anchor="middle" font-size="18" fill="#4ade80">200 جرام</text>
+  <rect x="170" y="190" width="140" height="14" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <path d="M205 188 L222 150 L252 156 L268 188 Z" fill="#7b8794" stroke="#475569" stroke-width="3"/>
+  <path class="drop" d="M240 120 L255 98 L277 104 L288 128 L272 144 L248 142 Z" fill="#7b8794" stroke="#475569" stroke-width="3"/>
+  </g></svg></div>
+ <!-- S2 -->
+ <div class="scene" id="s3"><svg viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#eaf4f3"/>
+  <g><rect x="40" y="60" width="70" height="160" rx="6" fill="#fff" stroke="#6b7c78" stroke-width="3"/><rect class="rise" x="43" y="150" width="64" height="67" fill="var(--juice)"/><text x="75" y="250" text-anchor="middle" font-size="20" fill="#1f2a37">كأس</text></g>
+  <g><rect x="150" y="150" width="180" height="70" rx="6" fill="#fff" stroke="#6b7c78" stroke-width="3"/><rect class="rise" x="153" y="180" width="174" height="37" fill="var(--juice)"/><text x="240" y="250" text-anchor="middle" font-size="20" fill="#1f2a37">صينية</text></g>
+  <g><rect x="370" y="90" width="80" height="130" rx="30" fill="#fff" stroke="#6b7c78" stroke-width="3"/><rect class="rise" x="373" y="165" width="74" height="52" rx="20" fill="var(--juice)"/><text x="410" y="250" text-anchor="middle" font-size="20" fill="#1f2a37">إبريق</text></g>
+  <text x="240" y="36" text-anchor="middle" font-size="24" fill="#0f766e">شكل العصير يتغير، وكميته ثابتة</text>
+ </svg></div>
+ <!-- S3 -->
+ <div class="scene" id="s4"><svg viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#eaf4f3"/>
+  <g transform="translate(100,30)"><rect x="0" y="0" width="70" height="210" rx="4" fill="#fff" stroke="#6b7c78" stroke-width="3"/><rect class="rise" x="3" y="20" width="64" height="187" fill="var(--juice)"/>
+   <text x="-8" y="28" text-anchor="end" font-size="16" fill="#1f2a37">200 مل</text><text x="-8" y="115" text-anchor="end" font-size="16" fill="#1f2a37">100 مل</text>
+   <g stroke="#1f2a37"><path d="M0 24h18M0 115h18"/></g><text x="35" y="240" text-anchor="middle" font-size="18" fill="#1f2a37">(أ)</text></g>
+  <g transform="translate(300,30)"><rect x="0" y="0" width="70" height="210" rx="4" fill="#fff" stroke="#6b7c78" stroke-width="3"/><rect class="rise2" x="3" y="112" width="64" height="95" fill="var(--juice)"/>
+   <text x="78" y="28" font-size="16" fill="#1f2a37">200 مل</text><text x="78" y="115" font-size="16" fill="#1f2a37">100 مل</text>
+   <g stroke="#1f2a37"><path d="M52 24h18M52 115h18"/></g><text x="35" y="240" text-anchor="middle" font-size="18" fill="#1f2a37">(ب)</text></g>
+  <text x="240" y="26" text-anchor="middle" font-size="22" fill="#0f766e">المخبار المدرّج يقيس الحجم بالمِلِلتر</text>
+ </svg></div>
+ <!-- S4 -->
+ <div class="scene" id="s5"><svg viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#eaf4f3"/>
+  <ellipse class="blow" cx="240" cy="130" rx="95" ry="105" fill="#e11d48" opacity=".9"/>
+  <path d="M240 235 L232 275 M240 235 L248 275" stroke="#444" stroke-width="3"/>
+  <g fill="#fff">
+   <circle class="dr" cx="190" cy="100" r="6"/><circle class="dr" cx="290" cy="110" r="6"/><circle class="dr" cx="240" cy="60" r="6"/>
+   <circle class="dr" cx="210" cy="170" r="6"/><circle class="dr" cx="275" cy="175" r="6"/><circle class="dr" cx="240" cy="130" r="6"/>
+  </g>
+  <text x="240" y="30" text-anchor="middle" font-size="24" fill="#0f766e">الغاز ينتشر ليملأ البالون</text>
+ </svg></div>
+ <div id="cap">اضغط «ابدأ» لتشاهد الفيديو.</div>
+ <div id="q"><h3 id="qt"></h3><div id="qo"></div><div id="fb"></div><button class="main" id="qn" style="display:none">متابعة</button></div>
+</div>
+<div class="bar"><button class="main" id="go">ابدأ</button><button class="main" id="skip" style="background:#64748b">التالي ⏭</button><div id="prog"><i></i></div></div>
+<table id="tbl"><thead><tr><th></th><th>صلب</th><th>سائل</th><th>غاز</th></tr></thead>
+<tbody><tr><th>الشكل</th><td>ثابت</td><td>يتغير بحسب الإناء</td><td>غير ثابت، يملأ الوعاء</td></tr>
+<tr><th>الحجم</th><td>ثابت</td><td>ثابت</td><td>غير ثابت</td></tr></tbody></table>
+</main>
+<script>
+const SC=[
+ {t:"أيّ الكوبين فيه عصير أكثر؟ كيف نعرف؟",d:7000},
+ {t:"نلاحظ المادة بحواسنا: بالبصر نرى اللون والشكل، وباللمس نعرف الخشونة والملمس، وبالشم نعرف الرائحة، مثل رائحة عصير البرتقال.",d:9000,q:{q:"بأي حاسة نعرف أن عصير البرتقال له رائحة حلوة؟",o:["البصر","الشم","السمع"],a:1,ok:"أحسنت! نعرف الرائحة بحاسة الشم.",no:"الرائحة نشمّها بالأنف. شاهد المشهد مرة أخرى."}},
+ {t:"الميزان يقيس كتلة المادة. حجر واحد كتلته 100 جرام، وعندما نضيف حجرًا ثانيًا تصبح القراءة 200 جرام. كلما زادت المادة زادت القراءة.",d:9000,q:{q:"وضعنا حجرًا ثالثًا على الميزان. القراءة تصبح:",o:["أكبر من 200","أقل من 200","200 نفسها"],a:0,ok:"صحيح! زيادة المادة تزيد قراءة الميزان.",no:"كل حجر جديد يزيد الكتلة، فتكبر القراءة. شاهد المشهد مرة أخرى."}},
+ {t:"السائل يأخذ شكل الإناء الذي يوضع فيه، لكن كميته تبقى ثابتة.",d:8000,q:{q:"ماذا يحدث لشكل العصير إذا نقلناه إلى إناء آخر؟",o:["يتغير شكله","يبقى شكله كما هو","يصبح صلبًا"],a:0,ok:"أحسنت! السائل يأخذ شكل الإناء.",no:"شاهد المشهد مرة أخرى: العصير أخذ شكل الكأس ثم الصينية ثم الإبريق."}},
+ {t:"نقيس حجم السائل بالمخبار المدرّج، ووحدته المِلِلتر. الكوب (أ) فيه 200 مل، والكوب (ب) فيه 100 مل، فالكوب (أ) حجمه أكبر.",d:11000,q:[{q:"ما أداة قياس حجم السائل؟",o:["المسطرة","المخبار المدرّج","الميزان"],a:1,ok:"ممتاز! المخبار المدرّج.",no:"المسطرة تقيس الطول، والميزان يقيس الكتلة. شاهد المشهد مرة أخرى."},{q:"الكوب (أ) فيه 200 مل والكوب (ب) فيه 100 مل. أيهما حجمه أكبر؟",o:["الكوب (أ)","الكوب (ب)","متساويان"],a:0,ok:"صحيح! 200 أكبر من 100.",no:"قارن الأرقام: 200 أكبر من 100."}]},
+ {t:"الغاز مادة لا نراها، ينتشر ليملأ الحيّز الذي يوجد فيه، ويأخذ شكل الوعاء.",d:8000,q:{q:"أيهما يملأ الوعاء كله دائمًا: العصير أم الهواء؟",o:["العصير","الهواء","كلاهما"],a:1,ok:"رائع! الغاز ينتشر ويملأ الحيّز، أما حجم السائل فثابت.",no:"العصير حجمه ثابت، والهواء (الغاز) ينتشر ليملأ الوعاء. شاهد المشهد مرة أخرى."}}
+];
+let i=-1,timer=null,score=0,total=0;
+const $=id=>document.getElementById(id);
+let _V=null;
+function _pick(){const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];const ar=vs.filter(v=>/^ar/i.test(v.lang));const pref=['ar-AE','ar-BH','ar-KW','ar-QA','ar-OM','ar-SA'];for(const p of pref){const v=ar.find(x=>x.lang.replace('_','-').toLowerCase()===p.toLowerCase());if(v)return v}return ar[0]||null}
+try{speechSynthesis.onvoiceschanged=()=>{_V=_pick()};_V=_pick()}catch(e){}
+function __talk(){}
+function say(t){__talk(t,.8)}
+function play(n){
+ clearTimeout(timer);i=n;
+ document.querySelectorAll('.scene').forEach((s,k)=>{s.classList.remove('on');if(k===n){void s.offsetWidth;s.classList.add('on')}});
+ $('q').classList.remove('on');$('cap').textContent=SC[n].t;say(SC[n].t);
+ $('prog').firstElementChild.style.width=((n+1)/SC.length*100)+'%';
+ timer=setTimeout(()=>after(n),SC[n].d);
+}
+function after(n){
+ const q=SC[n].q;
+ if(q){askList([].concat(q),0,n)}else next(n)
+}
+function askList(L,k,n){askQ(L[k],n,()=>{if(k+1<L.length)askList(L,k+1,n);else next(n)})}
+function askQ(q,n,cont){
+ let tried=false;
+ $('qt').textContent=q.q;$('fb').textContent='';$('qn').style.display='none';
+ const box=$('qo');box.innerHTML='';
+ q.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+  b.onclick=()=>{if(k===q.a){b.classList.add('good');$('fb').textContent=q.ok;$('fb').style.color='var(--ok)';$('qn').style.display='inline-block';if(!tried)score++;$('qn').onclick=cont}else{tried=true;b.classList.add('wrong');$('fb').textContent=q.no;$('fb').style.color='var(--bad)'}};
+  box.appendChild(b)});
+ $('q').classList.add('on');
+}
+function next(n){
+ if(n+1<SC.length)play(n+1);
+ else{$('q').classList.remove('on');$('cap').textContent="أكملت الفيديو! نتيجتك من أول محاولة: "+score+" من 6 "+(score>=5?"— أتقنت المسار وتنتقل إلى نشاط الهدف 🔑":"— أعد المشاهدة لتحصل على 5 من 6")+". هذا جدول المقارنة بين الحالات الثلاث.";$('tbl').style.display='table';$('go').textContent='أعد المشاهدة'}
+}
+$('go').onclick=()=>{$('tbl').style.display='none';score=0;play(0)};
+$('skip').onclick=()=>{if(i<0)play(0);else after(i)};
+</script>
+</body>
+</html>
